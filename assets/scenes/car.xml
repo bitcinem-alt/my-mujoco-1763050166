@@ -1,0 +1,99 @@
+&lt;mujoco&gt;
+  &lt;compiler autolimits="true"/&gt;
+
+  &lt;asset&gt;
+    &lt;texture name="grid" type="2d" builtin="checker" width="512" height="512" rgb1=".1 .2 .3" rgb2=".2 .3 .4"/&gt;
+    &lt;material name="grid" texture="grid" texrepeat="1 1" texuniform="true" reflectance=".2"/&gt;
+    &lt;mesh name="chasis" scale=".01 .006 .0015"
+      vertex=" 9   2   0
+              -10  10  10
+               9  -2   0
+               10  3  -10
+               10 -3  -10
+              -8   10 -10
+              -10 -10  10
+              -8  -10 -10
+              -5   0   20
+               0  0  20
+               0  10  10
+               0 -10  10
+              -10 15  15
+              -10 -15 15"/&gt;
+    &lt;mesh name="roof" scale=".01 .006 .0015"
+      vertex=" 5   2   20
+              -10  10  20
+               5  -2   20
+              -10 -10  20"/&gt;
+  &lt;/asset&gt;
+
+  &lt;default&gt;
+    &lt;joint damping=".03" actuatorfrcrange="-0.5 0.5"/&gt;
+    &lt;default class="wheel"&gt;
+      &lt;geom type="cylinder" size=".04 .02" rgba=".5 .5 1 1"/&gt;
+    &lt;/default&gt;
+    &lt;default class="decor"&gt;
+      &lt;site type="box" rgba=".5 1 .5 1"/&gt;
+    &lt;/default&gt;
+  &lt;/default&gt;
+
+  &lt;worldbody&gt;
+    &lt;geom type="plane" size="3 3 .01" material="grid"/&gt;
+    &lt;body name="car" pos="0 0 .03"&gt;
+      &lt;freejoint/&gt;
+      &lt;light name="top light" pos="0 0 2" mode="trackcom" diffuse=".4 .4 .4"/&gt;
+      &lt;geom name="chasis" type="mesh" mesh="chasis"/&gt;
+      &lt;geom name="roof" type="mesh" mesh="roof"/&gt;
+      &lt;geom name="front wheel" pos=".1 0 -.02" type="sphere" size=".02" condim="1" priority="1"/&gt;
+      &lt;light name="front light" pos=".12 0 .02" dir="2 0 -1" diffuse="1 1 1"/&gt;
+      &lt;body name="left wheel" pos="-.1 .1 0" zaxis="0 1 0"&gt;
+        &lt;joint name="left"/&gt;
+        &lt;geom class="wheel"/&gt;
+        &lt;site class="decor" size=".008 .03 .014"/&gt;
+        &lt;site class="decor" size=".03 .008 .014"/&gt;
+      &lt;/body&gt;
+      &lt;body name="right wheel" pos="-.1 -.1 0" zaxis="0 1 0"&gt;
+        &lt;joint name="right"/&gt;
+        &lt;geom class="wheel"/&gt;
+        &lt;site class="decor" size=".008 .03 .014"/&gt;
+        &lt;site class="decor" size=".03 .008 .014"/&gt;
+      &lt;/body&gt;
+      &lt;body name="back left wheel" pos="-.2 .1 0" zaxis="0 1 0"&gt;
+        &lt;joint name="back left"/&gt;
+        &lt;geom class="wheel"/&gt;
+        &lt;site class="decor" size=".008 .03 .014"/&gt;
+        &lt;site class="decor" size=".03 .008 .014"/&gt;
+      &lt;/body&gt;
+      &lt;body name="back right wheel" pos="-.2 -.1 0" zaxis="0 1 0"&gt;
+        &lt;joint name="back right"/&gt;
+        &lt;geom class="wheel"/&gt;
+        &lt;site class="decor" size=".008 .03 .014"/&gt;
+        &lt;site class="decor" size=".03 .008 .014"/&gt;
+      &lt;/body&gt;
+    &lt;/body&gt;
+  &lt;/worldbody&gt;
+
+  &lt;tendon&gt;
+    &lt;fixed name="forward"&gt;
+      &lt;joint joint="left" coef=".5"/&gt;
+      &lt;joint joint="right" coef=".5"/&gt;
+      &lt;joint joint="back left" coef=".5"/&gt;
+      &lt;joint joint="back right" coef=".5"/&gt;
+    &lt;/fixed&gt;
+    &lt;fixed name="turn"&gt;
+      &lt;joint joint="left" coef="-.5"/&gt;
+      &lt;joint joint="right" coef=".5"/&gt;
+    &lt;/fixed&gt;
+  &lt;/tendon&gt;
+
+  &lt;actuator&gt;
+    &lt;motor name="forward" tendon="forward" ctrlrange="-1 1"/&gt;
+    &lt;motor name="turn" tendon="turn" ctrlrange="-1 1"/&gt;
+  &lt;/actuator&gt;
+
+  &lt;sensor&gt;
+    &lt;jointactuatorfrc name="right" joint="right"/&gt;
+    &lt;jointactuatorfrc name="left" joint="left"/&gt;
+    &lt;jointactuatorfrc name="back left" joint="back left"/&gt;
+    &lt;jointactuatorfrc name="back right" joint="back right"/&gt;
+  &lt;/sensor&gt;
+&lt;/mujoco&gt;
